@@ -14,39 +14,16 @@ function hexToRgb(hex) {
   return `rgba(${r},${g},${b},0.5)`;
 }
 
-/* ===== QR DECORATIVO ===== */
+/* ===== QR REAL ===== */
 (function buildQR() {
   const canvas = document.getElementById('qrCanvas');
-  const ctx    = canvas.getContext('2d');
-  const SIZE   = 110;
-  const CELLS  = 11;
-  const CELL   = SIZE / CELLS;
-
-  // Patrón base con esquinas de alineación
-  const pattern = [];
-  for (let r = 0; r < CELLS; r++) {
-    for (let c = 0; c < CELLS; c++) {
-      const cornerTL = r < 3 && c < 3;
-      const cornerTR = r < 3 && c >= CELLS-3;
-      const cornerBL = r >= CELLS-3 && c < 3;
-      if (cornerTL || cornerTR || cornerBL) {
-        // Borde encendido, centro apagado
-        const isBorder = r===0||r===2||c===0||c===2||(r===1&&c===1);
-        pattern.push(isBorder ? 1 : 0);
-      } else {
-        pattern.push(Math.random() > 0.5 ? 1 : 0);
-      }
-    }
-  }
-
-  ctx.clearRect(0, 0, SIZE, SIZE);
-  pattern.forEach((v, i) => {
-    if (!v) return;
-    const col = i % CELLS;
-    const row = Math.floor(i / CELLS);
-    ctx.fillStyle = '#7c6dfa';
-    ctx.fillRect(col * CELL + 1, row * CELL + 1, CELL - 2, CELL - 2);
-  });
+  const url = 'https://lienzo-vivo.onrender.com/';
+  const img = document.createElement('img');
+  img.src = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(url)}&bgcolor=080b12&color=7c6dfa&qzone=1`;
+  img.width = 110;
+  img.height = 110;
+  img.style.display = 'block';
+  canvas.replaceWith(img);
 })();
 
 // Mostrar URL en el panel QR
