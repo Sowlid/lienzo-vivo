@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lienzo Vivo ✦ Proyección</title>
+  <link rel="stylesheet" href="css/lienzo.css" />
+</head>
+<body>
+
+  <!-- FONDO -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- HEADER flotante -->
+  <header id="header">
+    <div class="header-left">
+      <span class="brand">Lienzo <em>Vivo</em></span>
+      <span class="tagline">mensajes en tiempo real</span>
+    </div>
+    <div class="header-right">
+      <div class="live">
+        <span class="live-dot"></span>
+        EN VIVO
+      </div>
+      <div class="msg-counter">
+        <span class="counter-num" id="counterNum">0</span>
+        <span class="counter-lbl">mensajes</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIENZO principal -->
+  <main id="lienzo"></main>
+
+  <!-- PANEL QR (esquina inferior derecha) -->
+  <div class="qr-panel" id="qrPanel">
+    <canvas id="qrCanvas" width="110" height="110"></canvas>
+    <p class="qr-hint">Escanea y escribe</p>
+    <p class="qr-url" id="qrUrl">cargando…</p>
+  </div>
+
+  <!-- CONTROLES (esquina inferior izquierda) -->
+  <div class="controls">
+    <button class="ctrl-btn" id="btnLimpiar" title="Limpiar lienzo">🧹 Limpiar</button>
+    <button class="ctrl-btn" id="btnFullscreen" title="Pantalla completa">⛶ Full</button>
+  </div>
+
+  <!-- TOAST notificación -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/lienzo.js"></script>
+</body>
+</html>

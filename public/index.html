@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Lienzo Vivo ✦ Escribe</title>
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+
+  <!-- PANTALLA: FORMULARIO -->
+  <div class="screen" id="screenForm">
+    <div class="card">
+      <div class="card-corner tl">✦</div>
+      <div class="card-corner tr">✦</div>
+      <div class="card-corner bl">✦</div>
+      <div class="card-corner br">✦</div>
+
+      <h1>Lienzo <em>Vivo</em></h1>
+      <p class="sub">Tu mensaje aparecerá en la pantalla grande</p>
+
+      <!-- Nombre -->
+      <div class="field">
+        <label for="inputNombre">Tu nombre (opcional)</label>
+        <input type="text" id="inputNombre" placeholder="Anónimo" maxlength="20" autocomplete="off" />
+      </div>
+
+      <!-- Mensaje -->
+      <div class="field">
+        <label for="inputTexto">Mensaje <span class="chars"><span id="charCount">0</span>/100</span></label>
+        <textarea id="inputTexto" rows="3" placeholder="Escribe algo…" maxlength="100"></textarea>
+      </div>
+
+      <!-- Tamaño -->
+      <div class="field">
+        <label>Tamaño del texto</label>
+        <div class="size-btns" id="sizePicker">
+          <button class="size-btn selected" data-size="sm">S</button>
+          <button class="size-btn" data-size="md">M</button>
+          <button class="size-btn" data-size="lg">L</button>
+          <button class="size-btn" data-size="xl">XL</button>
+        </div>
+      </div>
+
+      <!-- Color texto -->
+      <div class="field">
+        <label>Color del texto</label>
+        <div class="palette" id="textColorPicker"></div>
+      </div>
+
+      <!-- Color fondo -->
+      <div class="field">
+        <label>Fondo de la tarjeta</label>
+        <div class="palette" id="bgColorPicker"></div>
+      </div>
+
+      <!-- Stickers -->
+      <div class="field">
+        <label>Agregar sticker (opcional)</label>
+        <div class="stickers" id="stickerPicker"></div>
+      </div>
+
+      <!-- Estado conexión -->
+      <div class="status" id="status">
+        <span class="status-dot"></span>
+        <span id="statusText">Conectando…</span>
+      </div>
+
+      <button class="btn-send" id="btnEnviar" disabled>
+        <span>Proyectar en el lienzo</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PANTALLA: ÉXITO -->
+  <div class="screen hidden" id="screenOk">
+    <div class="card success-card">
+      <div class="success-icon">✦</div>
+      <h2>¡Apareciste<br>en la pantalla!</h2>
+      <p>Tu mensaje ya está en el lienzo</p>
+      <button class="btn-otro" id="btnOtro">Enviar otro →</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
